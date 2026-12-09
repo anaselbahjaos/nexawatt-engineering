@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur Budget &amp; ROI | Nexawatt Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appHeader"></div>
+
+  <main id="simRoot">
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow text-volt mb-2">Outil Décisionnel B2B</span>
+        <h1 class="display-5 fw-bold mb-2">Simulateur Budget &amp; <span class="font-editorial text-volt">Rentabilité ROI</span></h1>
+        <p class="opacity-75 mb-0" style="max-width:620px;">Chiffrez votre projet technique et visualisez le retour sur investissement solaire sur 5 ans.</p>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="container">
+        <!-- BUDGET ESTIMATOR -->
+        <div class="sim-card mb-5">
+          <div class="row g-0">
+            <div class="col-lg-7 p-4 p-md-5">
+              <span class="eyebrow mb-2">Simulateur 01</span>
+              <h2 class="h3 fw-bold mb-4">Estimation de Budget Technique</h2>
+
+              <div class="mb-4">
+                <label for="calcService" class="form-label small fw-bold">Type de prestation</label>
+                <select id="calcService" class="form-select form-select-lg">
+                  <option value="solar">Centrale Solaire Photovoltaïque</option>
+                  <option value="electricity">Électricité Industrielle / Armoire TGBT</option>
+                  <option value="maintenance">Maintenance Préventive &amp; Support IT</option>
+                  <option value="network">Câblage Réseau &amp; Vidéosurveillance IP</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <label for="calcScale" class="form-label small fw-bold mb-0">Envergure du projet</label>
+                  <span id="calcScaleLbl" class="badge bg-success-subtle text-success px-3 py-2 fw-bold">~40 kWc</span>
+                </div>
+                <input type="range" class="form-range" id="calcScale" min="1" max="10" value="4" />
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="calcComp" class="form-label small fw-bold">Niveau d'exigence</label>
+                  <select id="calcComp" class="form-select">
+                    <option value="1">Standard PME</option>
+                    <option value="1.3">Industriel Intensif</option>
+                    <option value="1.55">Sur-mesure Clé en main</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                  <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="calcUrg" />
+                    <label class="form-check-label small fw-semibold" for="calcUrg">Intervention prioritaire 48h (+10%)</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5 sim-output p-4 p-md-5 d-flex flex-column justify-content-between">
+              <div>
+                <div class="xsmall text-uppercase fw-bold opacity-75 mb-2">Fourchette indicative HT</div>
+                <div class="display-6 fw-bold text-volt mb-2" id="estOutput">-</div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-25 small mb-3">
+                  <span>Délai moyen</span>
+                  <strong id="estDuration">-</strong>
+                </div>
+                <div class="chart-sm mb-3"><canvas id="budgetPieChart"></canvas></div>
+              </div>
+              <button type="button" id="sendEstBtn" class="btn btn-volt w-100 py-2">
+                Transférer vers le Devis <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOLAR 5-YEAR ROI -->
+        <div id="roi-tab" class="bento-card p-4 p-md-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <span class="eyebrow mb-2">Simulateur 02</span>
+              <h2 class="h3 fw-bold mb-3">Projection ROI Solaire (5 ans)</h2>
+
+              <div class="mb-3">
+                <label for="roiBill" class="form-label small fw-bold">Facture électrique mensuelle (DH)</label>
+                <input type="number" id="roiBill" class="form-control form-control-lg" value="25000" min="1500" step="1000" />
+              </div>
+
+              <div class="mb-4">
+                <label for="roiShift" class="form-label small fw-bold">Profil de consommation</label>
+                <select id="roiShift" class="form-select">
+                  <option value="0.55">Activité diurne (08h – 18h)</option>
+                  <option value="0.38">Activité continue 24h/24</option>
+                </select>
+              </div>
+
+              <div class="row g-2 mb-4">
+                <div class="col-4"><div class="p-3 rounded bg-body-tertiary"><div class="xsmall text-muted-custom">Puissance</div><div class="h6 fw-bold text-brand mb-0" id="roiKwc">-</div></div></div>
+                <div class="col-4"><div class="p-3 rounded bg-body-tertiary"><div class="xsmall text-muted-custom">Gain / an</div><div class="h6 fw-bold text-success mb-0" id="roiSave">-</div></div></div>
+                <div class="col-4"><div class="p-3 rounded bg-body-tertiary"><div class="xsmall text-muted-custom">Amorti en</div><div class="h6 fw-bold text-warning mb-0" id="roiYears">-</div></div></div>
+              </div>
+
+              <button type="button" id="sendRoiBtn" class="btn btn-dark-pill w-100 py-2">
+                Recevoir l'étude ROI personnalisée
+              </button>
+            </div>
+            <div class="col-lg-7">
+              <h6 class="fw-bold text-center mb-3">Économies cumulées vs Investissement initial (DH)</h6>
+              <div class="chart-md"><canvas id="roiBarChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

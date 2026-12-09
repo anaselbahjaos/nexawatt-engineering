@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Contrats SLA | Nexawatt Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appHeader"></div>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow text-volt mb-2">Architecture Technique</span>
+        <h1 class="display-5 fw-bold mb-2">Services B2B &amp; <span class="font-editorial text-volt">Contrats SLA</span></h1>
+        <p class="opacity-75 mb-0" style="max-width:620px;">Des prestations normées pour garantir la continuité de production et optimiser vos charges énergétiques.</p>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="container">
+        <div class="row g-4 align-items-center mb-5 clip-reveal">
+          <div class="col-lg-6">
+            <div class="case-img-wrap rounded-4 shadow">
+              <img src="images/about-team.jpg" alt="Équipe ingénierie Nexawatt" onerror="handleImgFallback(this, 'images/about-team.jpg')" />
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="eyebrow mb-2">Normes &amp; Engagement</span>
+            <h2 class="fw-bold mb-3">Un interlocuteur unique de l'étude à la maintenance</h2>
+            <p class="text-muted-custom">Nos équipes réunissent des compétences en génie électrique, photovoltaïque, infrastructure réseau et automatisation digitale pour livrer des chantiers propres, documentés (DOE) et garantis jusqu'à 10 ans.</p>
+            <div class="row g-3 mt-2">
+              <div class="col-6"><div class="bento-card p-3"><strong class="text-brand d-block h5 mb-1">NM / NFC 15-100</strong><small class="text-muted-custom">Conformité certifiée</small></div></div>
+              <div class="col-6"><div class="bento-card p-3"><strong class="text-brand d-block h5 mb-1">Astreinte 24/7</strong><small class="text-muted-custom">Dépannage &lt; 24h</small></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLA PRICING WITH BILLING TOGGLE -->
+        <div class="text-center mb-5 pt-4">
+          <span class="eyebrow mb-2">Formules de Maintenance</span>
+          <h2 class="display-6 fw-bold mb-3">Contrats Annuels Préventifs &amp; Support IT</h2>
+          <div class="d-inline-flex align-items-center gap-3 p-2 px-4 rounded-pill border" style="background: var(--surface);">
+            <span class="small fw-semibold">Facturation mensuelle</span>
+            <div class="form-check form-switch m-0">
+              <input class="form-check-input" type="checkbox" id="annualBillingSwitch" />
+            </div>
+            <span class="small fw-semibold">Engagement annuel <span class="badge bg-success ms-1">-15%</span></span>
+          </div>
+        </div>
+
+        <div class="row g-4 reveal-group" id="slaPacksGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

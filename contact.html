@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demander un Devis &amp; Audit | Nexawatt Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appHeader"></div>
+
+  <main>
+    <section class="sub-hero no-print">
+      <div class="container">
+        <span class="eyebrow text-volt mb-2">Réponse &lt; 24h ouvrées</span>
+        <h1 class="display-5 fw-bold mb-2">Demande de <span class="font-editorial text-volt">Devis &amp; Audit</span></h1>
+        <p class="opacity-75 mb-0" style="max-width:620px;">Transmettez votre besoin technique ou réservez une visite d'ingénieur gratuite dans vos locaux.</p>
+      </div>
+    </section>
+
+    <section class="section-space contact-page">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-7">
+            <div class="bento-card p-4 p-md-5 no-print">
+              <h3 class="fw-bold mb-3">Formulaire de Demande de Devis</h3>
+
+              <div id="importedAlert" class="alert alert-success small d-none">
+                <i class="bi bi-magic me-2"></i>Estimation importée automatiquement depuis le simulateur.
+              </div>
+
+              <form id="quoteForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="companyName" class="form-label small fw-bold">Entreprise *</label>
+                    <input type="text" id="companyName" class="form-control" placeholder="Ex: Atlas Logistique SARL" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label small fw-bold">Responsable *</label>
+                    <input type="text" id="contactName" class="form-control" placeholder="Ex: Karim Bennani" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="email" class="form-label small fw-bold">Email professionnel *</label>
+                    <input type="email" id="email" class="form-control" placeholder="nom@entreprise.ma" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label small fw-bold">Téléphone / WhatsApp *</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+212 6 XX XX XX XX" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="city" class="form-label small fw-bold">Ville *</label>
+                    <select id="city" class="form-select" required>
+                      <option value="">Choisir une ville...</option>
+                      <option value="Casablanca">Casablanca</option>
+                      <option value="Rabat - Salé - Kénitra">Rabat - Salé - Kénitra</option>
+                      <option value="Tanger - Tétouan">Tanger - Tétouan</option>
+                      <option value="Marrakech">Marrakech</option>
+                      <option value="Fès - Meknès">Fès - Meknès</option>
+                      <option value="Agadir - Souss">Agadir - Souss</option>
+                      <option value="Autre ville au Maroc">Autre ville au Maroc</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="serviceType" class="form-label small fw-bold">Service souhaité *</label>
+                    <select id="serviceType" class="form-select" required>
+                      <option value="Énergie Solaire Photovoltaïque">Énergie Solaire Photovoltaïque</option>
+                      <option value="Électricité Industrielle / TGBT">Électricité Industrielle / TGBT</option>
+                      <option value="Maintenance Préventive & Support IT">Maintenance Préventive &amp; Support IT</option>
+                      <option value="Câblage Réseau & Vidéosurveillance IP">Câblage Réseau &amp; Vidéosurveillance IP</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="estimatedBudget" class="form-label small fw-bold">Budget estimé (DH)</label>
+                    <input type="text" id="estimatedBudget" class="form-control" placeholder="Ex: 120 000 - 160 000 DH HT" />
+                  </div>
+                  <div class="col-12">
+                    <label for="details" class="form-label small fw-bold">Détails techniques *</label>
+                    <textarea id="details" rows="4" class="form-control" placeholder="Surface, puissance, délais, contraintes..." required></textarea>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-volt btn-lg w-100 py-3 magnetic-btn">
+                      Envoyer la demande de Devis <i class="bi bi-send-check ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <div id="quoteFeedback" class="d-none"></div>
+            </div>
+
+            <!-- PRINTABLE FORMAL RECEIPT -->
+            <div id="receiptCard" class="bento-card p-4 mt-4 d-none border-success">
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h5 class="fw-bold text-brand mb-0"><i class="bi bi-file-earmark-check me-2"></i>Accusé de Réception Devis</h5>
+                <button type="button" class="btn btn-dark-pill btn-sm px-3 no-print" onclick="window.print()">Imprimer / PDF</button>
+              </div>
+              <div class="small d-grid gap-2">
+                <div><strong>Référence :</strong> <code id="recRef">-</code></div>
+                <div><strong>Entreprise :</strong> <span id="recComp">-</span></div>
+                <div><strong>Service :</strong> <span id="recSvc">-</span></div>
+                <div><strong>Budget estimé :</strong> <span id="recBud">-</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 no-print contact-sidebar">
+            <div class="bento-card p-4 mb-4">
+              <h4 class="h5 fw-bold mb-2"><i class="bi bi-calendar-check text-brand me-2"></i>Audit Technique Gratuit sur Site</h4>
+              <p class="small text-muted-custom mb-3">Réservez un créneau pour une visite d'ingénieur dans votre entreprise.</p>
+              <form id="rdvForm" class="d-grid gap-2">
+                <input type="text" id="rdvCompany" class="form-control form-control-sm" placeholder="Nom de l'entreprise *" required />
+                <input type="tel" id="rdvPhone" class="form-control form-control-sm" placeholder="Téléphone *" required />
+                <input type="date" id="rdvDate" class="form-control form-control-sm" required />
+                <button type="submit" class="btn btn-dark-pill btn-sm py-2 mt-1">Confirmer le rendez-vous</button>
+              </form>
+              <div id="rdvFeedback" class="d-none"></div>
+            </div>
+
+            <div class="bento-card p-4">
+              <h5 class="fw-bold mb-3">Coordonnées Directes</h5>
+              <ul class="list-unstyled small d-grid gap-3 mb-0">
+                <li><i class="bi bi-telephone-fill text-brand me-2"></i>+212 6 36 40 98 70</li>
+                <li><i class="bi bi-envelope-fill text-brand me-2"></i>contact@nexawatt.ma</li>
+                <li><i class="bi bi-geo-alt-fill text-brand me-2"></i>Intervention partout au Maroc</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
