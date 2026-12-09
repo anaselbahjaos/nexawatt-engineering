@@ -88,7 +88,7 @@
           <div class="col-lg-3">
             <h6 class="text-white fw-bold mb-3 small text-uppercase">Contact B2B</h6>
             <ul class="list-unstyled small d-grid gap-2 opacity-75">
-              <li><i class="bi bi-telephone text-volt me-2"></i>+212 6 36 40 98 70</li>
+              <li><i class="bi bi-telephone text-volt me-2"></i>+212 6 22 22 22 22</li>
               <li><i class="bi bi-envelope text-volt me-2"></i>contact@nexawatt.ma</li>
               <li><i class="bi bi-geo-alt text-volt me-2"></i>Casablanca • Rabat • Tanger • Tout le Maroc</li>
             </ul>
